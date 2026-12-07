@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla sign-in complete</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px;line-height:1.4}code{display:block;word-break:break-all;background:#f2f2f2;padding:12px;border-radius:8px;font-size:15px}button{margin-top:12px;font-size:17px;padding:12px 18px;border-radius:8px;border:0;background:#3e6ae1;color:#fff}</style>
+</head><body>
+<h2>Tesla sign-in complete</h2>
+<p id="msg">Copy this code and paste it into the secure box in your assistant chat. It expires in a few minutes.</p>
+<code id="code"></code>
+<button id="copy">Copy code</button>
+<script>
+var p=new URLSearchParams(location.search);var c=p.get('code');var e=p.get('error');
+if(c){document.getElementById('code').textContent=c;}
+else{document.getElementById('msg').textContent=e?('Tesla returned an error: '+e+' '+(p.get('error_description')||'')):'No code found in this link.';document.getElementById('copy').style.display='none';document.getElementById('code').style.display='none';}
+document.getElementById('copy').onclick=function(){navigator.clipboard.writeText(c).then(function(){document.getElementById('copy').textContent='Copied';});};
+</script>
+</body></html>
